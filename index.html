@@ -5,22 +5,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Take a calm moment to reflect on positive affirmations and daily mantras." />
-  <title>Balázs Bencs' - Mantras</title>
+  <title>Balázs Bencs — Positive Mantras</title>
   <script src="/assets/js/components/signature.webcomponent.js" type="module"></script>
+  <script src="/app/frame.webcomponent.js" defer></script>
   <script type="module" src="./mantras.webcomponent.js"></script>
   <style>
-    body {
-      min-height: 100vh;
-      background-color: #f8f9fa;
-      display: flex;
-      flex-direction: column;
-    }
-
     main.mantras-page {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      padding-block: clamp(1rem, 2.5vw, 2rem);
     }
 
     .mantras-intro {
@@ -51,9 +44,9 @@
   </style>
 </head>
 
-<body>
+<body class="app-body">
   <bls-signature app-title="Daily Mantras to inspire you"></bls-signature>
-  <main class="container mantras-page">
+  <main class="container app-main mantras-page">
     <p class="lead mantras-intro">
       Take a moment to reflect on these positive affirmations. Let them inspire and empower you.
     </p>
@@ -61,6 +54,7 @@
       <mantra-display src="./mantras.json"></mantra-display>
     </div>
   </main>
+  <frame-component type="footer"></frame-component>
 </body>
 
 </html>
