@@ -1,38 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Take a calm moment to reflect on positive affirmations and daily mantras." />
   <title>Balázs Bencs' - Mantras</title>
   <script src="/assets/js/components/signature.webcomponent.js" type="module"></script>
-  <script type="module" src="./mantras.webcomponent.js" defer></script>
+  <script type="module" src="./mantras.webcomponent.js"></script>
+  <style>
+    body {
+      min-height: 100vh;
+      background-color: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main.mantras-page {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      padding-block: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .mantras-intro {
+      color: #5f6368;
+      margin-bottom: 1.25rem;
+    }
+
+    #mantras {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #mantras.fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      margin: 0;
+      padding: 0;
+      background-color: #0f172a;
+    }
+
+    #mantras.fullscreen mantra-display {
+      height: 100%;
+    }
+  </style>
 </head>
 
 <body>
-  <style>
-    .fullscreen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 9999;
-      background-color: #fff;
-    }
-  </style>
   <bls-signature app-title="Daily Mantras to inspire you"></bls-signature>
-  <main class="container">
-    <div class="row my-2">
-      <div class="col">
-        <p class="lead">Take a moment to reflect on these positive affirmations. Let them inspire and empower you.</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col" id="mantras">
-        <mantra-bubbles src="./mantras.json"></mantra-bubbles>
-      </div>
+  <main class="container mantras-page">
+    <p class="lead mantras-intro">
+      Take a moment to reflect on these positive affirmations. Let them inspire and empower you.
+    </p>
+    <div id="mantras">
+      <mantra-display src="./mantras.json"></mantra-display>
     </div>
   </main>
 </body>
